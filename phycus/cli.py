@@ -26,11 +26,19 @@ def main():
         help="Output directory for generated HTML (default: docs)",
     )
 
+    parser.add_argument(
+        "--catalog-dir",
+        type=Path,
+        default="catalog",
+        help="Directory with sidecars/ (archive information per release) (default: catalog)",
+    )
+
     args = parser.parse_args()
 
     generator = StaticSiteGenerator(
         submission_dir=args.submission_dir,
         output_dir=args.output_dir,
+        catalog_dir=args.catalog_dir,
     )
     generator.generate()
 

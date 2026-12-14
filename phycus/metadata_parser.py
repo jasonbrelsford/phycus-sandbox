@@ -68,6 +68,13 @@ class HFXMetadata:
     schema_version: str | None = None
     frequency_location: str | None = None
     remote: bool = False
+    # Data license (``metadata.license``). Schema 0.2.0 adds the next four fields; they are read
+    # as written when present and stay None otherwise (None means the file does not say).
+    license: dict[str, Any] | None = None
+    metadata_license: Any = None
+    access_rights: Any = None
+    attribution: Any = None
+    derived_from: Any = None
 
     def to_dict(self) -> dict[str, Any]:
         """Convert to dictionary for templating."""
@@ -88,6 +95,11 @@ class HFXMetadata:
             "schema_version": self.schema_version,
             "frequency_location": self.frequency_location,
             "remote": self.remote,
+            "license": self.license,
+            "metadata_license": self.metadata_license,
+            "access_rights": self.access_rights,
+            "attribution": self.attribution,
+            "derived_from": self.derived_from,
         }
 
 
@@ -170,6 +182,11 @@ class HFXMetadataParser:
             schema_version=data["version"],
             frequency_location=location,
             remote=bool(location) if remote is None else remote,
+            license=metadata_obj.get("license"),
+            metadata_license=metadata_obj.get("metadataLicense"),
+            access_rights=metadata_obj.get("accessRights"),
+            attribution=metadata_obj.get("attribution"),
+            derived_from=metadata_obj.get("derivedFrom"),
         )
 
     def parse_hfx_file(self, filepath: Path | str) -> HFXMetadata | None:
