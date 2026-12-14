@@ -1,6 +1,6 @@
 PROJECT_NAME := $(shell basename `pwd`)
 
-.PHONY: clean clean-pyc clean-build lint install local run dist venv activate
+.PHONY: clean clean-pyc clean-build lint test install local run dist venv activate
 .DEFAULT_GOAL := help
 
 define PRINT_HELP_PYSCRIPT
@@ -35,6 +35,9 @@ clean-pyc: ## remove Python file artifacts
 
 lint: ## check style with ruff
 	uv tool run ruff check
+
+test: ## run the test suite
+	uv run pytest
 
 install: clean ## install packages
 	uv sync --dev

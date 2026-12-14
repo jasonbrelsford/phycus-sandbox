@@ -33,9 +33,10 @@ jobs:
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Build site
-        # The generator needs only Jinja2, so the project's other dependencies are not installed.
+        # The generator needs Jinja2 and hfx-tools (schema validation), pinned to a commit.
         run: |
           uv run --no-project --python 3.13 --with "jinja2>=3,<4" \
+            --with "hfx-tools @ git+https://github.com/societyforimmunepolymorphism/hfx-tools@2057228a27e1b63f1901bcebd0807e925699a601" \
             python -m phycus.cli --submission-dir submission --output-dir _site
           touch _site/.nojekyll
           test -s _site/index.html

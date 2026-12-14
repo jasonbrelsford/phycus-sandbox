@@ -9,7 +9,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = [
     "jinja2>=3.0.0",
-    "hfx-tools @ git+https://github.com/immunomath/hfx-tools.git@main",
+    "hfx-tools @ git+https://github.com/societyforimmunepolymorphism/hfx-tools.git@2057228a27e1b63f1901bcebd0807e925699a601",
 ]
 classifiers = [
     # How mature is this project? Common values are
@@ -35,7 +35,7 @@ packages = ["phycus"]
 phycus = "phycus.cli:main"
 
 [dependency-groups]
-dev = ["pre-commit>=4.2.0", "ruff>=0.11.11"]
+dev = ["pre-commit>=4.2.0", "pytest>=8.0", "ruff>=0.11.11"]
 
 [tool.ruff]
 line-length = 120
