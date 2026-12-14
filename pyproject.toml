@@ -9,7 +9,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = [
     "jinja2>=3.0.0",
-    "hfx-tools @ git+https://github.com/immunomath/hfx-tools.git@main",
+    "hfx-tools @ git+https://github.com/societyforimmunepolymorphism/hfx-tools.git@2057228a27e1b63f1901bcebd0807e925699a601",
 ]
 classifiers = [
     # How mature is this project? Common values are
