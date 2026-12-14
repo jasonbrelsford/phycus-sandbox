@@ -1,0 +1,182 @@
+{
+  "api_base": "https://zenodo.org/api",
+  "concept_doi": "10.5281/zenodo.25205223",
+  "concept_id": "25205223",
+  "deposition_id": 25205224,
+  "doi": "10.5281/zenodo.25205224",
+  "doi_matches_reserved": true,
+  "files": {
+    "AAFA.freqs.gz": {
+      "md5": "3307ad2f3534a5fd6e9d8905d8f6a890",
+      "sha256": "4ec2d3e14da417a2c3c319b11113e8c6a4c9060a4af990df2fb3938242b74e04",
+      "size": 46891022
+    },
+    "AFA.freqs.gz": {
+      "md5": "d5f384b636128801e7eab30df6d5caca",
+      "sha256": "3a1d23b140092347dbad41ce2e753c3e4ec2d9fe35e913085e1db6e98bb32288",
+      "size": 61117766
+    },
+    "AFB.freqs.gz": {
+      "md5": "bd3ad3977dec62c887ce03d64194e514",
+      "sha256": "a96d24c153c4a901983cb74ff56ef2f732c4b49ecd5e354eba3d1c5b08b433ee",
+      "size": 12681647
+    },
+    "AINDI.freqs.gz": {
+      "md5": "e8e767d6e5bfba3cf70d1cc3672aa1d5",
+      "sha256": "b31c49a7d29f49f3049fecb247346aa928bd027c40b4ce3b009553cd477d33c2",
+      "size": 24653951
+    },
+    "AISC.freqs.gz": {
+      "md5": "9035b61e131b967b279114f41c5798b0",
+      "sha256": "ff5f29114428119360280b39c86fc8453e9f3a765c42d32b1c1a29fb5e3f5273",
+      "size": 1313294
+    },
+    "ALANAM.freqs.gz": {
+      "md5": "c24bde6d84f56bbe97af6004a6b0ea5c",
+      "sha256": "7a1b926469aaf95b80a57919acb7de5a7eb4983336a936e4ca29bba3ba2732ce",
+      "size": 297395
+    },
+    "AMIND.freqs.gz": {
+      "md5": "7ecefab2fa9332ec302fde2a0a6272bd",
+      "sha256": "58f987abe569da1e3d9de060ba8fe10b322e98a9025121672ad8667867af0473",
+      "size": 5609662
+    },
+    "API.freqs.gz": {
+      "md5": "9194a18ca94350d5a56f4a900405d9f0",
+      "sha256": "0ce9cd86caf169e93cb0657633738c43d992873941a2e4e84a717c03b436345f",
+      "size": 61473231
+    },
+    "CARB.freqs.gz": {
+      "md5": "f5e3d0a2ebbcaa8c822174c23a315bb1",
+      "sha256": "e0f3eac6b05abdbf503656257a3e7a595834563fb6f460ed7005d4b61f255d36",
+      "size": 10588986
+    },
+    "CARHIS.freqs.gz": {
+      "md5": "f911cd3c79e1ef4c51a34d1e5b9bf5cd",
+      "sha256": "5f62f6f1af4f3a7e80b98f2c2c40c91b517842073c20ff8dceb2cf5835de27db",
+      "size": 17253557
+    },
+    "CARIBI.freqs.gz": {
+      "md5": "c21adeff4676aed19c3492eb57f14d79",
+      "sha256": "d8e4edf45c9776fe41eca2dc672c680b5539aa7309a59b80ccfad4ea2807a21e",
+      "size": 3557014
+    },
+    "CAU.freqs.gz": {
+      "md5": "c66a7d8667ab109a83a527bacc390c53",
+      "sha256": "ccb9e7554932d110780dbc2b93c5a94274a6bf47d1940779ee2fd88767f2da6e",
+      "size": 80640024
+    },
+    "EURCAU.freqs.gz": {
+      "md5": "2dfcea52991d43163b6841c0bd12e055",
+      "sha256": "8b6e05d84d4e2cbdb9e85e46085d783911a4def8d16c7b5bdd992338dd6c319b",
+      "size": 59260781
+    },
+    "FILII.freqs.gz": {
+      "md5": "ad33b0a2bfcd03f9ed65dbe9ffbfe219",
+      "sha256": "880827452123026425f9ecaa2f9969cd6d7ae3645ee792e983f425ad31545386",
+      "size": 7047473
+    },
+    "HAWI.freqs.gz": {
+      "md5": "e04b072258a33279052f7938db159970",
+      "sha256": "6658a018cba6d9c2932d216aea6398eb9e046b0664211e93fd82c74c638d75a5",
+      "size": 2043272
+    },
+    "HIS.freqs.gz": {
+      "md5": "0436cf982a816481fc8b2bd8f88ac4be",
+      "sha256": "28de5d04881a96dce2fc7a47ba19170cd2c10336f4cb634aa5635f6cc07e4d6c",
+      "size": 79104160
+    },
+    "JAPI.freqs.gz": {
+      "md5": "c78b2ef6a866361f94f88dd0e9fc2987",
+      "sha256": "8f813ef1b121edfa15c8ce98d68d8d33387ef6d1fb254ebee0d9727cf9b1ccbf",
+      "size": 2273612
+    },
+    "KORI.freqs.gz": {
+      "md5": "da3eec205235e2591e8f0c04a789808d",
+      "sha256": "ef6181edd1f073652c9d28b2acc07b36bb858f9166323a54d1884a08483c18a9",
+      "size": 6896355
+    },
+    "MENAFC.freqs.gz": {
+      "md5": "b80ff499935b05b22d4bfd677261f9da",
+      "sha256": "e867ffbe1a65da94f05a7b2157a872344161f47207a0ecffa34b40e9b722f42f",
+      "size": 20676816
+    },
+    "MSWHIS.freqs.gz": {
+      "md5": "62c2b2b39f62827ff2140abb4565dd2a",
+      "sha256": "eccf76e9a268aaea8d8ee95f5d4bca96a80d8298cb8bf66787ab8343cf653ac3",
+      "size": 38338049
+    },
+    "NAM.freqs.gz": {
+      "md5": "a07dde521c25f07be0a140f74ee4cca2",
+      "sha256": "c95ecc785f3f3c35b28e67887496bbb6482883929ed402964c82244a7468a4e2",
+      "size": 16264461
+    },
+    "NCHI.freqs.gz": {
+      "md5": "0aa80bae7400175a799dea1138e9bd86",
+      "sha256": "f30711caa74aa2bbea4463fa6dd56676bfea1b428329fa3e1326d5cfe87a186c",
+      "size": 16354289
+    },
+    "README.md": {
+      "md5": "d8b90b6bd67f03eeb98540ed579b6694",
+      "sha256": "7864b4b46f4ab84690407f8152fc57c12fcc8f9712cead2682e8076717bffe61",
+      "size": 6093
+    },
+    "SCAHIS.freqs.gz": {
+      "md5": "2eec998169437008dccfdb2407e6db2e",
+      "sha256": "40425725b0f6537692fe69144dde6574c52344731507b7bb7462c0cab3501196",
+      "size": 34366437
+    },
+    "SCAMB.freqs.gz": {
+      "md5": "65e7bdbec323309e0145324d519e58b1",
+      "sha256": "1ab9686cba2f7889064ac8f13df296fe783c8a75d4be6760a155cb4a1b7f8996",
+      "size": 1158250
+    },
+    "SCSEAI.freqs.gz": {
+      "md5": "09addcc6e5fb9f37e08b6880a5835ff5",
+      "sha256": "222b5b2bb55069996b647e560964ad91956c7e0a15fc055441331c0ea8b77867",
+      "size": 9915174
+    },
+    "SHA256SUMS": {
+      "md5": "d3d65513ab24bdf36458aa1119dcfd1c",
+      "sha256": "f6dc5f27ceac4551f153f11b9080110950a6dd7be6eb1f6b68b08eafb28c3a20",
+      "size": 2094
+    },
+    "VIET.freqs.gz": {
+      "md5": "4ed43fc4c04190826900f0b4f2c7a376",
+      "sha256": "f394bf0bef6603cc247802dd38a4fe797f48209e373980613a0d98f28a6a17e4",
+      "size": 6530492
+    },
+    "data-dictionary.md": {
+      "md5": "fa435f3a2e68c012cd47265937fae410",
+      "sha256": "33d5f7e4d49193e075eb14ae41acb70a8c4e274ee8ecf47b8af143c638ecfe99",
+      "size": 2768
+    },
+    "inventory.csv": {
+      "md5": "1fd20dbde297e0a1379207e654bbd5dc",
+      "sha256": "a0854d92524f1f033d405e94e34d02dcd1eb5045d7ffe93792b2ac0972bb25fb",
+      "size": 3563
+    },
+    "inventory.json": {
+      "md5": "604e73384707d4be9ccb3757a8d892b2",
+      "sha256": "e28bc8f52ef2e39db346d681e740c72e4743e2cb48945d3e03e7bf1284e078a1",
+      "size": 9432
+    },
+    "provenance.csv": {
+      "md5": "7d9aaf8097fa024c7c8068793cc4ebc7",
+      "sha256": "08a7d7dc58dfe3c909639a4ead62c081ffa531fa7d3f27bbd851d6d53d351273",
+      "size": 5615
+    },
+    "qc-summary.csv": {
+      "md5": "ea15de1ea520e0fec16e51641912bf81",
+      "sha256": "aff3a1c6f9c3473916832a6a6567b02d88e04322be7f7d14e9778e68a98f2843",
+      "size": 10771
+    }
+  },
+  "metadata_set": true,
+  "published": true,
+  "record_id": 25205224,
+  "release_id": "nmdp-us-hla-9loc-untrimmed",
+  "request_id": "ac8cb402-65e9-4975-99a4-4374a68fb3f9",
+  "reserved_doi": "10.5281/zenodo.25205224",
+  "schema": 1
+}

@@ -6,6 +6,8 @@ How the HFX files in `submission/` and the sidecar in `catalog/sidecars/` for th
 - `release-manifest.json`: written by `hfx-zenodo manifest` from the published record.
 - `build.json` and `populations.csv`: the inputs to `hfx-build-release`.
 - QC results for the published files came from `hfx-prepare-release` (`qc.json`, not stored here).
+- `DECISIONS.md`: the decisions behind this release and the publication model.
+- `zenodo-state/`: the non-secret `hfx-zenodo` state, for resuming without creating a duplicate deposit.
 
 To rebuild and check (needs `hfx-tools` and the release QC output):
 
