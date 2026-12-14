@@ -104,3 +104,7 @@ make run         # Generate site
 make lint        # Check code style
 make clean       # Remove artifacts
 ```
+
+## License
+
+PHYCUS software is licensed under the [Apache License 2.0](LICENSE). Datasets listed in the catalog keep the license stated in their own record.
