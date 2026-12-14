@@ -1,0 +1,116 @@
+{
+  "producer": "nmdp",
+  "release": "us-hla-untrimmed-v1.0.0",
+  "name_pattern": "{producer}.{release}.{population}.{loci}",
+  "hfx_id_pattern": "urn:hfx:{producer}:{release}:{population}:{loci}",
+  "loci_label": "A-C-B-DRBX-DRB1-DQA1-DQB1-DPA1-DPB1",
+  "file_pattern": "^(?P<population>[A-Za-z0-9]+)\\.freqs\\.gz$",
+  "populations_csv": "populations.csv",
+  "fixed": {
+    "outputResolution": [
+      {
+        "locus": "A",
+        "resolution": "g"
+      },
+      {
+        "locus": "C",
+        "resolution": "g"
+      },
+      {
+        "locus": "B",
+        "resolution": "g"
+      },
+      {
+        "locus": "DRB3",
+        "resolution": "g"
+      },
+      {
+        "locus": "DRB4",
+        "resolution": "g"
+      },
+      {
+        "locus": "DRB5",
+        "resolution": "g"
+      },
+      {
+        "locus": "DRB1",
+        "resolution": "g"
+      },
+      {
+        "locus": "DQA1",
+        "resolution": "g"
+      },
+      {
+        "locus": "DQB1",
+        "resolution": "g"
+      },
+      {
+        "locus": "DPA1",
+        "resolution": "g"
+      },
+      {
+        "locus": "DPB1",
+        "resolution": "g"
+      }
+    ],
+    "hfeMethod": {
+      "method": "Expectation-Maximization (EM)",
+      "parameters": [
+        {
+          "parameter": "algorithm",
+          "value": "expectation-maximization with partition-ligation for nine-locus haplotype estimation"
+        },
+        {
+          "parameter": "loci",
+          "value": "HLA-A~C~B~DRB3/4/5~DRB1~DQA1~DQB1~DPA1~DPB1 (nine-locus)"
+        },
+        {
+          "parameter": "ambiguityHandling",
+          "value": "simultaneously resolves phase and allele-level ambiguity from mixed-resolution genotyping"
+        },
+        {
+          "parameter": "resolutionHarmonization",
+          "value": "genotypes reduced to ARD (antigen recognition domain) equivalence using py-ard (https://py-ard.org)"
+        },
+        {
+          "parameter": "drbxHandling",
+          "value": "HLA-DRB3/DRB4/DRB5 combined into a single locus accounting for known DRB1 associations"
+        }
+      ]
+    },
+    "nomenclatureUsed": {
+      "database": "IPD-IMGT/HLA",
+      "version": "3.57.0"
+    },
+    "producer": {
+      "name": "Martin Maiers",
+      "organisation": "NMDP (CIBMTR - Center for International Blood and Marrow Transplant Research)",
+      "email": "mmaiers@nmdp.org",
+      "publication": {
+        "doi": "10.1016/j.humimm.2026.111792",
+        "year": "2026"
+      }
+    },
+    "license": {
+      "name": "Creative Commons Attribution Non Commercial No Derivatives 4.0 International",
+      "identifier": "CC-BY-NC-ND-4.0",
+      "licenseDescription": "Title to and ownership of the Data, including all copyrights and proprietary rights thereto, is and shall remain vested solely with NMDP. Licensed under CC BY-NC-ND 4.0: https://creativecommons.org/licenses/by-nc-nd/4.0/"
+    },
+    "frequencyFileHeader": {
+      "Haplo": "haplotype",
+      "Freq": "frequency"
+    }
+  },
+  "cohort": {
+    "species": "Homo sapiens",
+    "geoLocation": {
+      "ISO3166": "US"
+    },
+    "dataSource": "Registry (NMDP - National Marrow Donor Program)",
+    "description": "NMDP registry volunteer donors self-identifying as '{name}' (code {code}), a {level} US population within the broad category '{broad_name}' ({broad_code}).",
+    "broad_description": "NMDP registry volunteer donors in the broad US population group '{name}' (code {code}). It overlaps the detailed populations assigned to this group."
+  },
+  "sidecar": {
+    "trimmed": false
+  }
+}
