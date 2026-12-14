@@ -6,7 +6,7 @@ Publish and index HFX (Haplotype Frequency Exchange) files with a searchable sta
 
 1. Clone the repository
     ```bash
-    git clone https://github.com/nmdp-bioinformatics/phycus.git
+    git clone https://github.com/societyforimmunepolymorphism/phycus.git
     cd phycus
     ```
 
@@ -73,7 +73,7 @@ The workflow in `.github/workflows/build.yml` automatically:
 
 2. Your site will be published at:
    ```
-   https://nmdp-bioinformatics.github.io/phycus/
+   https://societyforimmunepolymorphism.github.io/phycus/
    ```
 
 3. View the generated site:
