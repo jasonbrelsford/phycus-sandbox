@@ -2,6 +2,7 @@
 Static Site Generator - Generate searchable HTML table from HFX metadata.
 """
 
+import sys
 from datetime import datetime
 from pathlib import Path
 
@@ -35,6 +36,10 @@ class StaticSiteGenerator:
         """Generate static HTML site from all metadata files."""
         # Parse all metadata
         metadata_list = self.parser.parse_all()
+        for item in self.parser.invalid:
+            print(f"INVALID {item}", file=sys.stderr)
+        for message in self.parser.duplicates:
+            print(f"DUPLICATE {message}", file=sys.stderr)
 
         # Prepare data for template
         table_data = [m.to_dict() for m in metadata_list]

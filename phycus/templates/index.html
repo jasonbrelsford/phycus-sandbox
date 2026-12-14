@@ -278,13 +278,13 @@
                 </thead>
                 <tbody id="tableBody">
                     {% for submission in submissions %}
-                    <tr class="data-row" data-searchtext="{{ submission.filename|lower }} {{ submission.populations|map(attribute='name')|join(' ')|lower }} {{ submission.method|lower }} {{ submission.data_source|lower }}">
+                    <tr class="data-row" data-searchtext="{{ submission.filename|lower }} {{ submission.populations|map(attribute='name')|join(' ')|lower }} {{ (submission.method or "")|lower }} {{ (submission.data_source or "")|lower }}">
                         <td>
                             <span class="file-link">
                                 <code>{{ submission.filename }}</code>
                                 <div class="tooltip">
                                     <dl>
-                                        <dt>Method</dt><dd>{{ submission.method }}</dd>
+                                        <dt>Method</dt><dd>{{ submission.method or "unknown" }}</dd>
                                         {% if submission.producer %}
                                         <dt>Producer</dt><dd>{{ submission.producer.name }} ({{ submission.producer.organisation }})</dd>
                                         {% if submission.producer.doi %}
@@ -295,7 +295,7 @@
                                         {% endif %}
                                         {% endif %}
                                         {% for pop in submission.populations %}
-                                        <dt>{{ pop.name }} size</dt><dd>{{ "{:,}".format(pop.population_size) }}</dd>
+                                        <dt>{{ pop.name }} size</dt><dd>{{ "{:,}".format(pop.population_size) if pop.population_size is not none else "unknown" }}</dd>
                                         {% if pop.iso3166 %}<dt>Country</dt><dd>{{ pop.iso3166 }}</dd>{% endif %}
                                         {% endfor %}
                                     </dl>
@@ -307,10 +307,10 @@
                                 <span class="badge">{{ pop.name }}</span>
                             {% endfor %}
                         </td>
-                        <td>{{ "{:,}".format(submission.cohort_size) }}</td>
-                        <td>{{ submission.species }}</td>
+                        <td>{{ "{:,}".format(submission.cohort_size) if submission.cohort_size is not none else "unknown" }}</td>
+                        <td>{{ submission.species or "unknown" }}</td>
                         <td>{{ submission.loci }}</td>
-                        <td>{{ submission.data_source }}</td>
+                        <td>{{ submission.data_source or "unknown" }}</td>
                         <td>{{ submission.nomenclature_version }}</td>
                     </tr>
                     {% endfor %}
