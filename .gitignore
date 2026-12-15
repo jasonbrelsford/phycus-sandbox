@@ -16,3 +16,5 @@ uv.lock
 .DS_Store
 #/submission
 _site/
+# Generated site (the CLI default output directory). It is published by the Pages workflow, not committed.
+docs/
