@@ -39,3 +39,23 @@ in `sidecars/`.
   (`producer.publication.doi`) and is not repeated here.
 - `trimmed` says whether the frequency distribution was trimmed. `null` means unknown.
 - Fields may be added in later versions of the format. Readers must ignore fields they do not know.
+
+## `catalog.json`
+
+`phycus` joins the HFX files in `submission/` with these sidecars and writes `catalog.json`
+(format `phycus-catalog-v1`) next to `index.html`, plus copies of the HFX files in `hfx/`.
+The build never downloads frequency data. All links are relative, so the site works under a Pages path prefix.
+
+- `datasets[]` keeps three identifiers apart: `identifiers.hfx_id`, `identifiers.data_doi` (sidecar),
+  `identifiers.publication_doi` (`producer.publication.doi`).
+- `datasets[].license` holds `data` (from `metadata.license`), and `metadata` (`metadataLicense`),
+  `access_rights` (`accessRights`), `attribution`, `derived_from` (`derivedFrom`) from HFX schema 0.2.0
+  files. The pinned hfx-tools validates schemas 0.1.0 and 0.1.1 only, so these four are `null` (not
+  stated) until it supports 0.2.0. Absent never means open or public.
+- The data license is shown as recorded with its NC/ND/SA flags. A mismatch between the HFX license and
+  the sidecar license, or a sidecar entry with no HFX file, is reported in `warnings`.
+- `collections[]` gives one entry per sidecar. `detailed_cohort_total` sums detailed populations only,
+  because broad groups overlap them. Submissions without a sidecar entry go to the `other` collection.
+- No catalog-wide license is declared: the SIP licensing policy is a proposal, and contributor terms apply.
+- The citation uses the data DOI and the attribution (HFX `attribution`, else the producer organisation).
+  It does not list the Zenodo creators; use the record's own citation for those.

@@ -2,25 +2,47 @@
 Static Site Generator - Generate searchable HTML table from HFX metadata.
 """
 
+import json
+import shutil
 import sys
 from datetime import datetime
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
+from phycus.catalog import build_catalog, load_sidecars
 from phycus.metadata_parser import HFXMetadataParser
+
+
+def filesize(n: int | None) -> str:
+    """Human-readable size; ``unknown`` when the sidecar has none."""
+    if n is None:
+        return "unknown"
+    size = float(n)
+    for unit in ("B", "KB", "MB", "GB"):
+        if size < 1000 or unit == "GB":
+            return f"{size:.0f} {unit}" if unit == "B" else f"{size:.1f} {unit}"
+        size /= 1000
+    return f"{n} B"
 
 
 class StaticSiteGenerator:
     """Generate static HTML site from HFX metadata."""
 
-    def __init__(self, submission_dir: Path | str = "submission", output_dir: Path | str = "docs"):
+    def __init__(
+        self,
+        submission_dir: Path | str = "submission",
+        output_dir: Path | str = "docs",
+        catalog_dir: Path | str = "catalog",
+    ):
         """Initialize site generator.
 
         Args:
             submission_dir: Directory containing HFX metadata files
             output_dir: Directory where HTML will be generated
+            catalog_dir: Directory holding ``sidecars/`` (archive information per release)
         """
+        self.catalog_dir = Path(catalog_dir)
         self.submission_dir = Path(submission_dir)
         self.output_dir = Path(output_dir)
         self.parser = HFXMetadataParser(submission_dir)
@@ -31,6 +53,7 @@ class StaticSiteGenerator:
             loader=FileSystemLoader(template_dir),
             autoescape=select_autoescape(["html", "xml"]),
         )
+        self.env.filters["filesize"] = filesize
 
     def generate(self) -> None:
         """Generate static HTML site from all metadata files."""
@@ -41,23 +64,27 @@ class StaticSiteGenerator:
         for message in self.parser.duplicates:
             print(f"DUPLICATE {message}", file=sys.stderr)
 
-        # Prepare data for template
-        table_data = [m.to_dict() for m in metadata_list]
+        catalog = build_catalog(metadata_list, load_sidecars(self.catalog_dir))
+        for message in catalog["warnings"]:
+            print(f"WARNING {message}", file=sys.stderr)
 
-        # Load and render template
         template = self.env.get_template("index.html")
         html_content = template.render(
-            submissions=table_data,
-            total_submissions=len(table_data),
+            catalog=catalog,
             now=datetime.now().strftime("%Y-%m-%d %H:%M"),
         )
 
         # Create output directory if needed
         self.output_dir.mkdir(parents=True, exist_ok=True)
 
-        # Write HTML file
-        output_file = self.output_dir / "index.html"
-        with open(output_file, "w") as f:
-            f.write(html_content)
+        # Everything is linked relatively, so the site works under a Pages path prefix.
+        (self.output_dir / "index.html").write_text(html_content, encoding="utf-8")
+        (self.output_dir / "catalog.json").write_text(
+            json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        )
+        hfx_dir = self.output_dir / "hfx"
+        hfx_dir.mkdir(exist_ok=True)
+        for dataset in catalog["datasets"]:
+            shutil.copyfile(self.submission_dir / dataset["hfx_file"], hfx_dir / dataset["hfx_file"])
 
-        print(f"Generated {output_file}")
+        print(f"Generated {self.output_dir / 'index.html'} and catalog.json ({len(catalog['datasets'])} datasets)")
