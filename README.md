@@ -19,14 +19,14 @@ Publish and index HFX (Haplotype Frequency Exchange) files with a searchable sta
 
 3. Generate the static site
     ```bash
-    uv run phycus --submission-dir submission --output-dir _site
+    uv run phycus --submission-dir submission --output-dir docs
     # or
     make run
     ```
 
 4. View the generated site
     ```bash
-    open _site/index.html
+    open docs/index.html
     ```
 
 ## Usage
@@ -56,24 +56,29 @@ uv run phycus --submission-dir my-submissions --output-dir public
 
 ## GitHub Integration
 
-Two workflows in `.github/workflows/`:
+The workflow in `.github/workflows/build.yml` automatically:
+- Runs when files in `submission/` change
+- Generates updated `docs/index.html`
+- Uploads as artifact on PR for preview
+- Auto-commits to main on push
 
-- `pages.yml` runs on pull requests, on pushes to `main` and by hand. It runs `ruff check` and
-  `pytest` first, then builds the site. Pull requests upload the site as an artifact for preview
-  and never deploy. Pushes to `main` deploy to GitHub Pages, only if tests, lint and build passed.
-- `verify-remote.yml` runs weekly and by hand, never on pull requests. It runs `hfx-verify-release`
-  for each release sidecar in `catalog/sidecars/` and checks that the data files on Zenodo are
-  reachable and match their archived checksums. It is separate from the build, so a Zenodo outage
-  cannot block a deployment.
+## Deployment to GitHub Pages
 
-The site is built from `submission/` and is not committed. The CLI writes to `docs/` by default;
-that directory is git-ignored, so use `--output-dir _site` or any other path you prefer.
+1. Enable GitHub Pages in repository settings:
+   - Go to **Settings → Pages**
+   - Select **Deploy from a branch**
+   - Select branch: `main`
+   - Select folder: `/docs`
+   - Save
 
-## GitHub Pages
+2. Your site will be published at:
+   ```
+   https://societyforimmunepolymorphism.github.io/phycus/
+   ```
 
-The production site is https://societyforimmunepolymorphism.github.io/phycus/. In
-**Settings > Pages**, the build and deployment source is **GitHub Actions**. Pull request previews
-are in the "Artifacts" section of the workflow run.
+3. View the generated site:
+   - **In a PR**: Check the "Artifacts" section of the GitHub Actions run
+   - **On main**: Visit the GitHub Pages URL above
 
 ## Development
 
