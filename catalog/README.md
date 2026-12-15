@@ -56,6 +56,12 @@ The build never downloads frequency data. All links are relative, so the site wo
   the sidecar license, or a sidecar entry with no HFX file, is reported in `warnings`.
 - `collections[]` gives one entry per sidecar. `detailed_cohort_total` sums detailed populations only,
   because broad groups overlap them. Submissions without a sidecar entry go to the `other` collection.
+- `datasets[].license.data` also carries `category`, `summary`, `spdx_url` (added for #13; additive, the
+  format stays `phycus-catalog-v1` because readers must ignore unknown fields). `category` is derived from the
+  identifier only: `open` (listed license without NC/ND: CC0-1.0, CC-BY-4.0, CC-BY-SA-4.0), `restricted`
+  (listed license with NonCommercial and/or NoDerivatives), `other` (identifier or statement that is not a listed
+  SPDX id; not interpreted, raw id kept), `unknown` (no license declared). `statistics.datasets_by_license_category`
+  counts them. `summary` is a one-line plain-language reading of the identifier, not legal advice.
 - No catalog-wide license is declared: the SIP licensing policy is a proposal, and contributor terms apply.
 - The citation uses the data DOI and the attribution (HFX `attribution`, else the producer organisation).
   It does not list the Zenodo creators; use the record's own citation for those.

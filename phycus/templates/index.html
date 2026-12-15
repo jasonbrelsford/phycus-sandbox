@@ -93,6 +93,8 @@
     <label>Collection<select id="fCollection"><option value="">All</option>
       {% for c in catalog.collections %}<option value="{{ c.id }}">{{ c.title }}</option>{% endfor %}</select></label>
     <label>Level<select id="fLevel"><option value="">All</option><option value="detailed">Detailed</option><option value="broad">Broad group</option></select></label>
+    <label>Reuse<select id="fCategory"><option value="">All</option>
+      {% for c, n in catalog.statistics.datasets_by_license_category.items() if n %}<option value="{{ c }}">{{ {'open':'Open license','restricted':'Extra restrictions (NC/ND)','other':'Other license','unknown':'No license declared'}[c] }} ({{ n }})</option>{% endfor %}</select></label>
     <label>License<select id="fLicense"><option value="">All</option>
       {% for l in catalog.statistics.datasets_by_license %}<option value="{{ l }}">{{ l if l != 'none' else 'no license declared' }}</option>{% endfor %}</select></label>
   </div>
@@ -112,7 +114,7 @@
     <tbody>
     {% for d in catalog.datasets %}
     {% set lic = d.license.data %}
-    <tr class="row" data-collection="{{ d.collection }}" data-level="{{ d.population_level or '' }}" data-license="{{ lic.identifier or 'none' }}"
+    <tr class="row" data-collection="{{ d.collection }}" data-level="{{ d.population_level or '' }}" data-license="{{ lic.identifier or 'none' }}" data-category="{{ lic.category }}"
         data-text="{{ [d.population, d.population_name, d.broad_group, d.hfx_file, d.loci|join(' '), d.identifiers.data_doi, d.identifiers.publication_doi, d.method, d.data_source]|select|join(' ')|lower }}">
       <td><strong>{{ d.population }}</strong>{% if d.population_name %}<br><span class="muted">{{ d.population_name }}</span>{% endif %}
         {% if d.broad_group and d.population_level == 'detailed' %}<br><span class="muted">in {{ d.broad_group }}</span>{% endif %}</td>
@@ -120,7 +122,7 @@
       <td class="num" data-sort="{{ d.cohort_size if d.cohort_size is not none else -1 }}">{{ fmt(d.cohort_size) }}</td>
       <td class="num" data-sort="{{ d.haplotypes if d.haplotypes is not none else -1 }}">{{ fmt(d.haplotypes) }}</td>
       <td>{{ d.loci|join(', ') }}</td>
-      <td>{{ licbadge(lic) }}</td>
+      <td>{{ licbadge(lic) }}<br><span class="muted">{{ {'open':'open license','restricted':'extra restrictions','other':'other license','unknown':'unknown'}[lic.category] }}</span></td>
       <td><button class="btn toggle" aria-expanded="false" aria-controls="det-{{ loop.index }}">Details</button></td>
     </tr>
     <tr class="detail" id="det-{{ loop.index }}" hidden><td colspan="7">
@@ -131,6 +133,8 @@
             <dt>Data license</dt>
             <dd>{{ licbadge(lic) }}
               {% if lic.url %}<a href="{{ lic.url }}">license text</a>{% endif %}
+              {% if lic.spdx_url %}<a href="{{ lic.spdx_url }}">SPDX</a>{% endif %}
+              <br>{{ lic.summary }}
               {% if lic.name %}<br>{{ lic.name }}{% endif %}</dd>
             {% if lic.restrictions %}<dt>Restrictions</dt><dd>{{ lic.restrictions|join('; ') }}. Publicly available under {{ lic.identifier }}, not unrestricted open data.</dd>{% endif %}
             {% if lic.status == 'none' %}<dt>Note</dt><dd>No license is declared in the HFX file. Ask the rights holder before reuse.</dd>{% endif %}
@@ -188,18 +192,18 @@
 (function () {
   var rows = Array.prototype.slice.call(document.querySelectorAll('tr.row'));
   var q = document.getElementById('q'), fc = document.getElementById('fCollection'),
-      fl = document.getElementById('fLevel'), fi = document.getElementById('fLicense');
+      fl = document.getElementById('fLevel'), fi = document.getElementById('fLicense'), fk = document.getElementById('fCategory');
   function apply() {
     var text = q.value.trim().toLowerCase(), n = 0;
     rows.forEach(function (r) {
       var ok = (!text || r.dataset.text.indexOf(text) >= 0) && (!fc.value || r.dataset.collection === fc.value) &&
-               (!fl.value || r.dataset.level === fl.value) && (!fi.value || r.dataset.license === fi.value);
+               (!fl.value || r.dataset.level === fl.value) && (!fi.value || r.dataset.license === fi.value) && (!fk.value || r.dataset.category === fk.value);
       r.classList.toggle('hidden', !ok);
       if (ok) n++; else r.nextElementSibling.hidden = true;
     });
     var c = document.getElementById('count'); if (c) c.textContent = n;
   }
-  [q, fc, fl, fi].forEach(function (e) { e.addEventListener('input', apply); });
+  [q, fc, fl, fi, fk].forEach(function (e) { e.addEventListener('input', apply); });
   document.querySelectorAll('.show-collection').forEach(function (a) {
     a.addEventListener('click', function () { fc.value = a.dataset.collection; apply(); });
   });

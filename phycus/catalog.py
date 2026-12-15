@@ -41,6 +41,23 @@ _LICENSE_URLS = {
     "CC-BY-NC-ND-4.0": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
 }
 
+# One plain-language line per listed license (what the identifier itself implies; not legal advice).
+_LICENSE_SUMMARIES = {
+    "CC0-1.0": "No rights reserved: reuse for any purpose, including commercial use and adaptations, without conditions.",
+    "CC-BY-4.0": "Reuse for any purpose, including commercial use and adaptations, with attribution.",
+    "CC-BY-SA-4.0": "Reuse for any purpose, including commercial use, with attribution. Adaptations must carry the same license.",
+    "CC-BY-NC-4.0": "Non-commercial use only, with attribution. Adaptations are allowed for non-commercial use.",
+    "CC-BY-ND-4.0": "Use with attribution. Do not share modified versions.",
+    "CC-BY-NC-ND-4.0": "Non-commercial use with attribution. Do not share modified versions.",
+}
+
+# Category of a data license, derived only from the license identifier (NC/ND flags from hfx_tools):
+#   open       listed license with neither NonCommercial nor NoDerivatives (CC0, CC-BY, CC-BY-SA)
+#   restricted listed license with NonCommercial and/or NoDerivatives
+#   other      a license or rights statement that is not a listed SPDX id; not interpreted
+#   unknown    no license declared
+LICENSE_CATEGORIES = ("open", "restricted", "other", "unknown")
+
 LICENSE_NOTICE = (
     "Each entry carries the license its rights holder chose for the data. The catalog does not relicense "
     "any dataset, and a public download is not unrestricted open data. Metadata license, data license "
@@ -83,8 +100,18 @@ def license_view(identifier: str | None, name: str | None = None, description: s
         )
         if flag
     ]
+    if canonical == NO_LICENSE:
+        category, summary = "unknown", "No license is declared. Ask the rights holder before reuse."
+    elif canonical == "custom":
+        category, summary = "other", "Not a license this catalog recognises. Read the terms or ask the rights holder."
+    else:
+        category = "restricted" if info.non_commercial or info.no_derivatives else "open"
+        summary = _LICENSE_SUMMARIES[canonical]
     return {
         "identifier": canonical if canonical not in ("custom", NO_LICENSE) else identifier,
+        "category": category,
+        "summary": summary,
+        "spdx_url": f"https://spdx.org/licenses/{canonical}.html" if canonical in _LICENSE_URLS else None,
         "status": "none" if canonical == NO_LICENSE else ("custom" if canonical == "custom" else "listed"),
         "name": name,
         "description": description,
@@ -282,6 +309,9 @@ def build_catalog(
     by_license: dict[str, int] = defaultdict(int)
     for d in datasets:
         by_license[d["license"]["data"]["identifier"] or NO_LICENSE] += 1
+    by_category = {c: 0 for c in LICENSE_CATEGORIES}
+    for d in datasets:
+        by_category[d["license"]["data"]["category"]] += 1
     return {
         "format": CATALOG_FORMAT,
         "generated": (now or datetime.now(UTC)).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -293,6 +323,7 @@ def build_catalog(
             "datasets": len(datasets),
             "collections": len(collections),
             "datasets_by_license": dict(by_license),
+            "datasets_by_license_category": by_category,
         },
         "warnings": warnings,
     }

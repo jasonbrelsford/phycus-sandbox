@@ -148,3 +148,57 @@ def test_real_release_matches_sidecar():
     coll = cat["collections"][0]
     assert (coll["datasets"], coll["detailed_datasets"], coll["overlapping_datasets"]) == (26, 21, 5)
     assert coll["licenses"] == ["CC-BY-NC-ND-4.0"]
+
+
+@pytest.mark.parametrize(
+    ("ident", "category"),
+    [
+        ("CC0-1.0", "open"),
+        ("cc-by-4.0", "open"),
+        ("CC-BY-SA-4.0", "open"),
+        ("CC-BY-NC-4.0", "restricted"),
+        ("CC-BY-ND-4.0", "restricted"),
+        ("cc-by-nc-nd-4.0", "restricted"),
+        ("MIT", "other"),
+        ("CC-BY-4.0-ish", "other"),
+        (None, "unknown"),
+    ],
+)
+def test_license_category(ident, category):
+    v = license_view(ident)
+    assert v["category"] == category
+    assert v["summary"]
+    if category == "other":
+        assert v["identifier"] == ident  # raw id preserved, never guessed
+        assert v["url"] is None and v["spdx_url"] is None
+
+
+def test_license_summary_and_links():
+    v = license_view("CC-BY-NC-ND-4.0")
+    assert v["summary"] == "Non-commercial use with attribution. Do not share modified versions."
+    assert v["url"].startswith("https://creativecommons.org/")
+    assert v["spdx_url"] == "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html"
+
+
+def test_catalog_json_category_and_rendered_filter(tmp_path):
+    sub = tmp_path / "sub"
+    sub.mkdir()
+    write_hfx(sub / "a.hfx", doc(hfxID="urn:hfx:t:1", license=LIC))
+    cdir = tmp_path / "cat" / "sidecars"
+    cdir.mkdir(parents=True)
+    (cdir / "s.json").write_text(json.dumps(sidecar({"urn:hfx:t:1": entry()})))
+    out = tmp_path / "out"
+    StaticSiteGenerator(sub, out, tmp_path / "cat").generate()
+    cat = json.loads((out / "catalog.json").read_text())
+    lic = cat["datasets"][0]["license"]["data"]
+    for key in ("identifier", "status", "name", "description", "url", "non_commercial", "no_derivatives",
+                "share_alike", "restrictions"):
+        assert key in lic  # existing fields kept
+    assert lic["category"] == "restricted"
+    assert cat["format"] == "phycus-catalog-v1"  # additive change: no version bump
+    assert cat["statistics"]["datasets_by_license_category"] == {"open": 0, "restricted": 1, "other": 0, "unknown": 0}
+    html = (out / "index.html").read_text()
+    assert 'id="fCategory"' in html and 'data-category="restricted"' in html
+    assert "Non-commercial use with attribution. Do not share modified versions." in html
+    assert "https://spdx.org/licenses/CC-BY-NC-ND-4.0.html" in html
+    assert "this catalog gives no legal advice" in html
