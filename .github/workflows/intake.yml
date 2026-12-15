@@ -1,0 +1,49 @@
+name: Submission intake check
+
+# Checks pull requests that touch submission/, catalog/ or releases/ against the intake contract
+# (docs/intake-contract.md): allowed paths, lightweight HFX only, https frequencyLocation, unique
+# hfxID, sidecar references, file size limits. The check is informational for the human curator;
+# it never merges, approves or comments.
+#
+# Safe for fork pull requests: the pull_request event gives forks a read-only token and no secrets,
+# this workflow asks for contents: read only, does not persist the checkout credentials, and only
+# reads files (it never downloads frequency data or runs submitted content).
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "submission/**"
+      - "catalog/**"
+      - "releases/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intake-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          # Full history so the base commit is present and the diff is exact.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Check changed files against the intake contract
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        # Same dependencies and hfx-tools commit as pages.yml. Importing the phycus package pulls in
+        # Jinja2 (site generator), even though this check does not use it.
+        run: |
+          uv run --no-project --python 3.13 --with "jinja2>=3,<4" \
+            --with "hfx-tools @ git+https://github.com/societyforimmunepolymorphism/hfx-tools@2057228a27e1b63f1901bcebd0807e925699a601" \
+            python -m phycus.intake --base "$BASE_SHA"
