@@ -1,8 +1,9 @@
 name: Build and deploy catalog
 
 # Builds the static catalog from submission/ and deploys it to GitHub Pages.
-# Pull requests build the site and upload it as an artifact for preview; they never deploy.
-# Pushes to main (and manual runs) build and then deploy.
+# Every run first runs the test suite and the linter (job "test").
+# Pull requests then build the site and upload it as an artifact for preview; they never deploy.
+# Pushes to main (and manual runs) build and then deploy, and only if "test" and "build" passed.
 # The build reads only the HFX metadata in this repository. It never downloads frequency data,
 # so a Zenodo outage cannot block it.
 
@@ -16,12 +17,39 @@ on:
 permissions:
   contents: read
 
+env:
+  # Keep in sync with the hfx-tools pin in pyproject.toml and .github/workflows/verify-remote.yml.
+  HFX_TOOLS: "hfx-tools @ git+https://github.com/societyforimmunepolymorphism/hfx-tools@2057228a27e1b63f1901bcebd0807e925699a601"
+
 concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  test:
+    # Read-only token, no secrets and no credentials left in .git, so it is safe for pull requests from forks.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Lint
+        # Same rules as `make lint`; the version range matches the dev dependency group.
+        run: uv tool run --from "ruff>=0.11.11" ruff check
+
+      - name: Test
+        run: |
+          uv run --no-project --python 3.13 --with "jinja2>=3,<4" --with "$HFX_TOOLS" \
+            --with "pytest>=8" python -m pytest -q
+
   build:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - name: Check out
@@ -36,7 +64,7 @@ jobs:
         # The generator needs Jinja2 and hfx-tools (schema validation), pinned to a commit.
         run: |
           uv run --no-project --python 3.13 --with "jinja2>=3,<4" \
-            --with "hfx-tools @ git+https://github.com/societyforimmunepolymorphism/hfx-tools@2057228a27e1b63f1901bcebd0807e925699a601" \
+            --with "$HFX_TOOLS" \
             python -m phycus.cli --submission-dir submission --output-dir _site
           touch _site/.nojekyll
           test -s _site/index.html
@@ -48,7 +76,7 @@ jobs:
 
   deploy:
     if: github.event_name != 'pull_request'
-    needs: build
+    needs: [test, build]
     runs-on: ubuntu-latest
     permissions:
       pages: write
