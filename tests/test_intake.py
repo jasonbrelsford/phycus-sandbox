@@ -1,4 +1,5 @@
 import json
+import shutil
 import subprocess
 from pathlib import Path
 from zipfile import ZipFile
@@ -218,14 +219,21 @@ def test_individual_level_header_warns(tmp_path):
     assert "looks individual-level" in "\n".join(check(tmp_path, "submission/a.hfx").warnings)
 
 
-def test_real_repo_passes_with_legacy_exemption():
+def test_real_repo_passes_the_contract():
     report = intake.run_checks(intake.all_changes(REPO), REPO, exempt_legacy=True)
     assert report.errors == []
-    assert any("HEGL_AFA" in w for w in report.warnings)
+    assert not any("HEGL_AFA" in w for w in report.warnings)
 
 
-def test_changed_legacy_file_is_held_to_the_contract():
-    report = intake.run_checks(intake.path_changes(["submission/HEGL_AFA.hfx"], REPO), REPO)
+def test_test_data_is_not_in_submission():
+    # HEGL is test data and must never be published in the catalog.
+    assert not list((REPO / "submission").glob("HEGL*"))
+
+
+def test_bundled_legacy_archive_is_held_to_the_contract(tmp_path):
+    (tmp_path / "submission").mkdir()
+    shutil.copy(REPO / "tests/fixtures/legacy/HEGL_AFA.hfx", tmp_path / "submission/HEGL_AFA.hfx")
+    report = intake.run_checks(intake.path_changes(["submission/HEGL_AFA.hfx"], tmp_path), tmp_path)
     assert "bundles data" in messages(report)
     assert "https://" in messages(report)
 
