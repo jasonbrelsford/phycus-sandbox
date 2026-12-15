@@ -1,110 +1,94 @@
-# Phycus - Public Haplotype Frequency Curation Service
+# PHYCUS - Public Haplotype Frequency Curation Service
 
-Publish and index HFX (Haplotype Frequency Exchange) files with a searchable static table.
- 
-## Quick Start
+PHYCUS is a searchable catalog of published haplotype frequency datasets. The frequency data are
+archived on Zenodo, each described by an [HFX](https://github.com/societyforimmunepolymorphism/hfx-tools)
+(Haplotype Frequency Exchange) file. This repository holds the HFX files and the generator that turns them into a
+static website. It is run by the Society for Immune Polymorphism (SIP), whose Zenodo community is
+<https://zenodo.org/communities/sip>.
 
-1. Clone the repository
-    ```bash
-    git clone https://github.com/societyforimmunepolymorphism/phycus.git
-    cd phycus
-    ```
+- Site: <https://societyforimmunepolymorphism.github.io/phycus/>
+- Machine-readable catalog: <https://societyforimmunepolymorphism.github.io/phycus/catalog.json>
 
-2. Set up virtual environment and install
-    ```bash
-    make venv
-    source .venv/bin/activate
-    make install
-    ```
+The site lets you search the datasets and filter them by collection, population level and licence.
+It lists each dataset's licence, citation, downloads and quality-control summary.
 
-3. Generate the static site
-    ```bash
-    uv run phycus --submission-dir submission --output-dir docs
-    # or
-    make run
-    ```
+## Quick start
 
-4. View the generated site
-    ```bash
-    open docs/index.html
-    ```
-
-## Usage
-
-### Add HFX Files
-
-Place HFX files in the `submission/` directory:
-- `.hfx` - HFX wheel/archive files (ZIP with metadata.json inside)
-- `.hfx-metadata.json` - Raw HFX metadata JSON files
-
-### Generate Site
+Requires Python 3.13 or newer and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-# Default directories
-uv run phycus
-
-# Custom directories
-uv run phycus --submission-dir my-submissions --output-dir public
+git clone https://github.com/societyforimmunepolymorphism/phycus.git
+cd phycus
+uv sync --dev
+uv run python -m phycus.cli --submission-dir submission --output-dir _site
 ```
 
-### Features
+This writes `_site/index.html` and `_site/catalog.json`. The build reads only the metadata in
+`submission/` and `catalog/`. It does not download any frequency data.
 
-- **Search** - Full-text search across all fields
-- **Filters** - Filter by species, data source
-- **Sort** - Click column headers to sort
-- **Responsive** - Works on mobile and desktop
+To view the result, serve it locally and open <http://localhost:8000/>:
 
-## GitHub Integration
+```bash
+python -m http.server --directory _site 8000
+```
 
-The workflow in `.github/workflows/build.yml` automatically:
-- Runs when files in `submission/` change
-- Generates updated `docs/index.html`
-- Uploads as artifact on PR for preview
-- Auto-commits to main on push
+The `phycus` command is installed as an entry point and takes the same options, so
+`uv run phycus --submission-dir submission --output-dir _site` is equivalent.
 
-## Deployment to GitHub Pages
+Options (defaults in brackets): `--submission-dir` [`submission`], `--output-dir` [`docs`],
+`--catalog-dir` [`catalog`]. The default output directory is `docs`, so pass `--output-dir _site`
+as shown above. `_site/` is ignored by git.
 
-1. Enable GitHub Pages in repository settings:
-   - Go to **Settings → Pages**
-   - Select **Deploy from a branch**
-   - Select branch: `main`
-   - Select folder: `/docs`
-   - Save
+`make run` and `make install` are not used in this guide. `make run` writes to the default `docs/`
+directory, and `make install` also installs the pre-commit hooks.
 
-2. Your site will be published at:
-   ```
-   https://societyforimmunepolymorphism.github.io/phycus/
-   ```
+## Adding a dataset
 
-3. View the generated site:
-   - **In a PR**: Check the "Artifacts" section of the GitHub Actions run
-   - **On main**: Visit the GitHub Pages URL above
+A dataset is added by publishing its frequency data on Zenodo, describing it with an HFX file, and
+adding that file to `submission/`. The tools and instructions for creating and publishing HFX files
+are in hfx-tools: <https://github.com/societyforimmunepolymorphism/hfx-tools/tree/main/docs>.
+Please read them first. For where the archive information for a release goes, see
+[`catalog/README.md`](catalog/README.md). For a worked example, see
+[`releases/nmdp-us-hla-untrimmed-v1.0.0/README.md`](releases/nmdp-us-hla-untrimmed-v1.0.0/README.md).
+
+If you are unsure how to contribute a dataset, open an issue.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `submission/` | HFX files, one per frequency dataset. These are the catalog's input. |
+| `catalog/sidecars/` | One JSON sidecar per release with archive details (Zenodo record, files, checksums, QC). Format in [`catalog/README.md`](catalog/README.md). |
+| `releases/<id>/` | Record of how a release's HFX files and sidecar were made. |
+| `phycus/` | The site generator (`cli.py`, `site_generator.py`) and the page template `templates/index.html`. |
+| `tests/` | Test suite. |
+| `.github/workflows/pages.yml` | Build and deployment workflow. |
+
+## How deployment works
+
+The site is published with GitHub Pages from the GitHub Actions workflow
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml). The repository's Pages source is
+"GitHub Actions"; nothing is committed to a `docs/` folder or a Pages branch.
+
+- **Pull requests to `main`**: the `build` job builds the site and uploads it as an artifact for
+  preview. Nothing is deployed.
+- **Pushes to `main` and manual runs**: the `build` job runs, then the `deploy` job publishes the
+  uploaded artifact to GitHub Pages.
+- The build pins `hfx-tools` (used for schema validation) to a specific commit and never
+  downloads frequency data, so a Zenodo outage cannot block a build.
 
 ## Development
 
 ```bash
-# Run linter
-make lint
-
-# Run pre-commit hooks
-pre-commit run --all-files
-
-# Clean build artifacts
-make clean
+uv run python -m pytest -q   # tests
+uv run ruff check            # lint
+uv run pre-commit install    # optional: run ruff on commit
 ```
 
+`make test` and `make lint` run the same checks. Ruff is configured in `pyproject.toml`
+(line length 120).
 
-## Make Commands
+## Licence
 
-```bash
-make help        # Show all targets
-make venv        # Create virtual environment
-make install     # Install dependencies
-make run         # Generate site
-make lint        # Check code style
-make clean       # Remove artifacts
-```
-
-## License
-
-PHYCUS software is licensed under the [Apache License 2.0](LICENSE). Datasets listed in the catalog keep the license stated in their own record.
+PHYCUS software is licensed under the [Apache License 2.0](LICENSE). The datasets listed in the
+catalog keep the licence stated in their own record.
