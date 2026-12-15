@@ -50,8 +50,9 @@ HFX_MEMBERS = {"metadata.json", "MANIFEST.json"}
 DATA_SUFFIXES = {".gz", ".zip", ".tar", ".tgz", ".bz2", ".xz", ".7z", ".parquet", ".hfx"}
 
 # Files that predate the contract and bundle data. Exempt only in ``--all`` mode (an unmodified
-# file). A pull request that changes one of them is held to the full contract.
-LEGACY_BUNDLED = frozenset({"submission/HEGL_AFA.hfx"})
+# file). A pull request that changes one of them is held to the full contract. Empty since the
+# HEGL test archive moved to tests/fixtures/legacy/ (test data, not published).
+LEGACY_BUNDLED: frozenset[str] = frozenset()
 
 SUBMISSION_RE = re.compile(r"^submission/[A-Za-z0-9][A-Za-z0-9._-]*\.hfx$")
 SIDECAR_RE = re.compile(r"^catalog/sidecars/[A-Za-z0-9][A-Za-z0-9._-]*\.json$")

@@ -119,10 +119,9 @@ dataset has a new `hfxID` (it is a new submission linked to the earlier one, sta
 
 ### Pre-existing files
 
-`submission/HEGL_AFA.hfx` predates this contract. It bundles a CSV, uses `file://HEGL_AFA.csv`, and has
-no `hfxID` or license. **[proposed]** The contract applies to files a pull request adds or changes.
-An unchanged legacy file is not checked (`python -m phycus.intake --all` lists it as a warning). A pull
-request that modifies it must bring it up to the contract. Deleting it is allowed. See question 1.
+None. `HEGL_AFA.hfx` was test data and is now a test fixture
+(`tests/fixtures/legacy/HEGL_AFA.hfx`), so it is not published. The contract applies to files a pull
+request adds or changes; `LEGACY_BUNDLED` in `phycus/intake.py` remains for any future exemption.
 
 ## 4. Catalog sidecar
 
@@ -225,8 +224,7 @@ confirmation.
 
 ## Questions for the maintainer
 
-1. `HEGL_AFA.hfx` bundles data and has no `hfxID` or license. Keep it as an exempt legacy file, fix it, or
-   move its data to Zenodo?
+1. ~~`HEGL_AFA.hfx`~~ Answered: HEGL is test data and is not deployed. Moved to `tests/fixtures/legacy/`.
 2. Should a submission pull request be allowed to touch code or docs as well, or stay strictly limited
    to the three directories?
 3. Will hfx-submit include a submission manifest, and where?

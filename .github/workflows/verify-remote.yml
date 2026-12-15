@@ -69,8 +69,7 @@ jobs:
           status=0
 
           # One run per sidecar. --only limits the check to the HFX files that sidecar lists, so
-          # files that belong to no release (for example submission/HEGL_AFA.hfx, which embeds its
-          # own data) are not held to the release rules. A file the sidecar lists but that is
+          # files that belong to no release are not held to the release rules. A file the sidecar lists but that is
           # missing from submission/ still fails. Note that the tool's closing "N of M verified"
           # line counts every .hfx in the directory; files outside --only are not checked.
           for sidecar in "${sidecars[@]}"; do
