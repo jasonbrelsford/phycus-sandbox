@@ -1,0 +1,106 @@
+name: Verify remote data
+
+# Audits the data files that the catalog links to. For every release sidecar in catalog/sidecars/
+# it runs `hfx-verify-release` over the HFX files that sidecar lists. The tool checks each HFX
+# against the schema, downloads the referenced data file from Zenodo and compares its size,
+# SHA-256 and MD5 with the values archived in the HFX.
+#
+# This workflow is separate from the site build on purpose: a Zenodo outage must never block the
+# catalog build or deploy. It runs weekly and on demand. It never runs on pull requests, so it
+# cannot be triggered by a fork and it holds no secrets and no write permissions.
+#
+# Download size: about 800 MB for the current release, fetched once per run (nothing is cached
+# between runs, because the purpose is to prove that the files are still available).
+#
+# --deep is off for the weekly run. A matching SHA-256 already proves the bytes are the archived
+# bytes, so --deep (parse every record and compare the count with the sidecar) adds no download,
+# only CPU time. Run it by hand with the "deep" input after a release changes.
+
+on:
+  schedule:
+    # Mondays 06:17 UTC (an off-peak minute). Scheduled runs use the default branch.
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      deep:
+        description: "Also parse every data file and compare record counts with the sidecar"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-remote
+  cancel-in-progress: false
+
+env:
+  # Keep in sync with the hfx-tools pin in pyproject.toml and .github/workflows/pages.yml.
+  HFX_TOOLS: "hfx-tools @ git+https://github.com/societyforimmunepolymorphism/hfx-tools@2057228a27e1b63f1901bcebd0807e925699a601"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Verify each release
+        env:
+          DEEP: ${{ inputs.deep }}
+        run: |
+          set -uo pipefail
+          shopt -s nullglob
+          sidecars=(catalog/sidecars/*.json)
+          if [ "${#sidecars[@]}" -eq 0 ]; then
+            echo "::error::No release sidecars found in catalog/sidecars/"
+            exit 1
+          fi
+
+          flags=()
+          if [ "${DEEP:-false}" = "true" ]; then flags+=(--deep); fi
+          cache="$RUNNER_TEMP/hfx-cache"
+          status=0
+
+          # One run per sidecar. --only limits the check to the HFX files that sidecar lists, so
+          # files that belong to no release (for example submission/HEGL_AFA.hfx, which embeds its
+          # own data) are not held to the release rules. A file the sidecar lists but that is
+          # missing from submission/ still fails. Note that the tool's closing "N of M verified"
+          # line counts every .hfx in the directory; files outside --only are not checked.
+          for sidecar in "${sidecars[@]}"; do
+            echo "::group::$sidecar"
+            mapfile -t names < <(python3 -c '
+          import json, sys
+          for e in json.load(open(sys.argv[1]))["entries"].values():
+              print(e["hfx_file"])
+          ' "$sidecar")
+            echo "${#names[@]} HFX files listed"
+            if [ "${#names[@]}" -eq 0 ]; then
+              echo "::error file=$sidecar::Sidecar lists no HFX files"
+              status=1
+            else
+              uv run --no-project --python 3.13 --with "$HFX_TOOLS" \
+                hfx-verify-release submission --sidecar "$sidecar" --only "${names[@]}" \
+                --cache-dir "$cache" ${flags[@]+"${flags[@]}"} || status=1
+            fi
+            echo "::endgroup::"
+          done
+
+          # Files in submission/ that no sidecar covers are not audited. Report them, do not fail.
+          python3 - "${sidecars[@]}" <<'PY'
+          import json, pathlib, sys
+          covered = set()
+          for sidecar in sys.argv[1:]:
+              covered |= {e["hfx_file"] for e in json.load(open(sidecar))["entries"].values()}
+          for path in sorted(pathlib.Path("submission").glob("*.hfx")):
+              if path.name not in covered:
+                  print(f"::warning file=submission/{path.name}::Not listed in any release sidecar, so its remote data is not audited")
+          PY
+
+          exit "$status"
