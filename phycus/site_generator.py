@@ -82,6 +82,8 @@ class StaticSiteGenerator:
         (self.output_dir / "catalog.json").write_text(
             json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
+        # The shared SIP stylesheet ships next to index.html (linked relatively).
+        shutil.copyfile(Path(__file__).parent / "static" / "sip.css", self.output_dir / "sip.css")
         hfx_dir = self.output_dir / "hfx"
         hfx_dir.mkdir(exist_ok=True)
         for dataset in catalog["datasets"]:
