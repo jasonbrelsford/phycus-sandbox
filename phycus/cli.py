@@ -22,8 +22,8 @@ def main():
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default="docs",
-        help="Output directory for generated HTML (default: docs)",
+        default="_site",
+        help="Output directory for generated HTML (default: _site)",
     )
 
     parser.add_argument(

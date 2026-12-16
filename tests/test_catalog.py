@@ -191,8 +191,17 @@ def test_catalog_json_category_and_rendered_filter(tmp_path):
     StaticSiteGenerator(sub, out, tmp_path / "cat").generate()
     cat = json.loads((out / "catalog.json").read_text())
     lic = cat["datasets"][0]["license"]["data"]
-    for key in ("identifier", "status", "name", "description", "url", "non_commercial", "no_derivatives",
-                "share_alike", "restrictions"):
+    for key in (
+        "identifier",
+        "status",
+        "name",
+        "description",
+        "url",
+        "non_commercial",
+        "no_derivatives",
+        "share_alike",
+        "restrictions",
+    ):
         assert key in lic  # existing fields kept
     assert lic["category"] == "restricted"
     assert cat["format"] == "phycus-catalog-v1"  # additive change: no version bump
