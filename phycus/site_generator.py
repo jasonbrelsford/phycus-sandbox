@@ -32,7 +32,7 @@ class StaticSiteGenerator:
     def __init__(
         self,
         submission_dir: Path | str = "submission",
-        output_dir: Path | str = "docs",
+        output_dir: Path | str = "_site",
         catalog_dir: Path | str = "catalog",
     ):
         """Initialize site generator.

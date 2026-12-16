@@ -40,8 +40,9 @@ jobs:
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Lint
-        # Same rules as `make lint`; the version range matches the dev dependency group.
-        run: uv tool run --from "ruff>=0.11.11" ruff check
+        # Same rules as `make lint`. The version is pinned exactly and must match pyproject.toml and
+        # .pre-commit-config.yaml (tests/test_ruff_pin.py checks this).
+        run: uv tool run --from "ruff==0.17.7" ruff check
 
       - name: Test
         run: |
