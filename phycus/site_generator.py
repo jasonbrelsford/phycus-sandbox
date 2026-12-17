@@ -46,6 +46,7 @@ class StaticSiteGenerator:
         self.submission_dir = Path(submission_dir)
         self.output_dir = Path(output_dir)
         self.parser = HFXMetadataParser(submission_dir)
+        self.urls = json.loads((Path(__file__).parent / "site_urls.json").read_text(encoding="utf-8"))
 
         # Set up Jinja2 environment
         template_dir = Path(__file__).parent / "templates"
@@ -71,6 +72,9 @@ class StaticSiteGenerator:
         template = self.env.get_template("index.html")
         html_content = template.render(
             catalog=catalog,
+            urls=self.urls,
+            prefix="",
+            page="catalog",
             now=datetime.now().strftime("%Y-%m-%d %H:%M"),
         )
 
@@ -82,6 +86,11 @@ class StaticSiteGenerator:
         (self.output_dir / "catalog.json").write_text(
             json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
+        for page in ("documentation", "white-paper"):
+            destination = self.output_dir / page
+            destination.mkdir(exist_ok=True)
+            content = self.env.get_template("information.html").render(urls=self.urls, prefix="../", page=page)
+            (destination / "index.html").write_text(content, encoding="utf-8")
         # The shared SIP stylesheet ships next to index.html (linked relatively).
         shutil.copyfile(Path(__file__).parent / "static" / "sip.css", self.output_dir / "sip.css")
         hfx_dir = self.output_dir / "hfx"

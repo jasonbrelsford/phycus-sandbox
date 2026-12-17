@@ -1,8 +1,7 @@
 /*!
  * SIP shared style, "Antibody" (option C). Society for Immune Polymorphism.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Source:  https://github.com/societyforimmunepolymorphism/.github/blob/main/style/sip.css
- * Vendored from societyforimmunepolymorphism/.github@b04fbcb61fbccf5a3ad607d46717cfd153c15362 (v1.0.0), style/sip.css. Do not edit here.
  * Plain CSS: no build step, no web fonts, no external requests. Vendor a copy and
  * keep this header; see style/README.md. Text and button colours meet WCAG 2.1 AA.
  */
@@ -44,6 +43,12 @@
   --sip-pill-on-ink: #10303c;
   --sip-header-focus: var(--sip-sky);
   --sip-footer-bg: #f7f4fb;
+  /* Ecosystem bar (1.1.0) */
+  --sip-eco-bg: #1f1630;
+  --sip-eco-ink: #e6def2;
+  --sip-eco-muted: #bdb4cf;
+  --sip-eco-on-bg: var(--sip-orange);
+  --sip-eco-on-ink: #2a1600;
 
   /* Buttons */
   --sip-btn-bg: var(--sip-sky-ink);
@@ -86,6 +91,7 @@
 
     --sip-header-bg: #241a38;
     --sip-footer-bg: #1e1829;
+    --sip-eco-bg: #120d1b;
 
     --sip-btn-bg: #66d7fc;
     --sip-btn-ink: #0b2530;
@@ -172,6 +178,34 @@ main { padding-top: 1.5rem; padding-bottom: 3rem; min-height: 60vh; }
   .sip-nav { flex-basis: 100%; }
   .sip-user { margin-left: 0; flex-wrap: wrap; }
 }
+
+/* ---------- Ecosystem bar (v1.1.0): shared public navigation across SIP services ---------- */
+/* A slim bar above each site's own header. Same labels and order everywhere (ecosystem.json).
+   Mark the service you are on with aria-current="true" (or "page" on its exact page). */
+.sip-eco { background: var(--sip-eco-bg); color: var(--sip-eco-ink); font-size: .8rem; }
+.sip-eco :focus-visible { outline-color: var(--sip-header-focus); }
+.sip-eco-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; padding-top: .3rem; padding-bottom: .3rem; }
+.sip-eco-label { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: .7rem; color: var(--sip-eco-muted); white-space: nowrap; }
+.sip-eco ul { list-style: none; display: flex; flex-wrap: wrap; gap: .15rem; margin: 0; padding: 0; }
+.sip-eco a {
+  display: inline-block; white-space: nowrap; padding: .15rem .6rem; border-radius: var(--sip-pill);
+  color: var(--sip-eco-ink); text-decoration: none; line-height: 1.5;
+}
+.sip-eco a:hover { background: var(--sip-nav-hover-bg); color: #ffffff; }
+.sip-eco a[aria-current], .sip-eco a.on {
+  background: var(--sip-eco-on-bg); color: var(--sip-eco-on-ink); font-weight: 700;
+}
+.sip-eco .ext::after { content: " \2197"; speak: never; }
+@media print { .sip-eco { display: none; } }
+
+/* ---------- Call to action between services ---------- */
+.sip-cta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; padding: 1rem 1.25rem;
+  border-radius: var(--sip-radius); background: var(--sip-attn-bg); color: var(--sip-attn-ink);
+  border-left: 6px solid var(--sip-orange); margin: 1rem 0;
+}
+.sip-cta p { margin: 0; flex: 1 1 18rem; }
+.sip-cta .btn { flex-shrink: 0; }
 
 /* ---------- Banner and messages ---------- */
 .banner, .sip-banner {

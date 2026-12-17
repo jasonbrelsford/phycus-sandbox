@@ -44,6 +44,8 @@ directory, and `make install` also installs the pre-commit hooks.
 
 ## Adding a dataset
 
+[Contribute a dataset with HFX Submit](https://submit.immunepolymorphismsociety.org/).
+
 A dataset is added by publishing its frequency data on Zenodo, describing it with an HFX file, and
 adding that file to `submission/`. The tools and instructions for creating and publishing HFX files
 are in hfx-tools: <https://github.com/societyforimmunepolymorphism/hfx-tools/tree/main/docs>.
@@ -63,6 +65,9 @@ If you are unsure how to contribute a dataset, open an issue.
 | `phycus/` | The site generator (`cli.py`, `site_generator.py`) and the page template `templates/index.html`. |
 | `tests/` | Test suite. |
 | `.github/workflows/pages.yml` | Build and deployment workflow. |
+
+Site URLs are configured in `phycus/site_urls.json`. Update them when service domains change;
+internal links remain relative for GitHub Pages and custom domains.
 
 ## How deployment works
 
