@@ -33,8 +33,8 @@ clean-pyc: ## remove Python file artifacts
 	find . -name '*~' -exec rm -f {} +
 	find . -name '__pycache__' -exec rm -fr {} +
 
-lint: ## check style with ruff
-	uv tool run ruff check
+lint: ## check style with ruff (version pinned, see tests/test_ruff_pin.py)
+	uv tool run --from "ruff==0.17.7" ruff check
 
 test: ## run the test suite
 	uv run pytest
