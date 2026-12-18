@@ -17,5 +17,11 @@
 <li><a href="{{ urls.source }}#adding-a-dataset">Contributor guidance</a></li>
 <li><a href="{{ urls.submit }}">Contribute a dataset with HFX Submit</a></li>
 <li><a href="{{ prefix }}white-paper/">White paper</a></li></ul>
-{% else %}<h1>White paper</h1><p>The white paper and architecture figure are not yet available here.</p>{% endif %}
+{% else %}
+<article class="white-paper" style="overflow-wrap: anywhere">
+<figure><img src="architecture.png" alt="HFX ecosystem architecture and workflow" style="max-width: 100%; height: auto"><figcaption>HFX ecosystem architecture and workflow</figcaption></figure>
+<p><a href="white_paper.md" download>Download the white paper (Markdown)</a></p>
+<div style="overflow-x: auto">{{ paper_html | safe }}</div>
+</article>
+{% endif %}
 </main><footer class="sip-footer"><div class="sip-wrap">Society for Immune Polymorphism</div></footer></body></html>

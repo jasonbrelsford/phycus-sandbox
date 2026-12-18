@@ -46,7 +46,7 @@ jobs:
 
       - name: Test
         run: |
-          uv run --no-project --python 3.13 --with "jinja2>=3,<4" --with "$HFX_TOOLS" \
+          uv run --no-project --python 3.13 --with "jinja2>=3,<4" --with "markdown>=3.7,<4" --with "$HFX_TOOLS" \
             --with "pytest>=8" python -m pytest -q
 
   build:
@@ -64,7 +64,7 @@ jobs:
       - name: Build site
         # The generator needs Jinja2 and hfx-tools (schema validation), pinned to a commit.
         run: |
-          uv run --no-project --python 3.13 --with "jinja2>=3,<4" \
+          uv run --no-project --python 3.13 --with "jinja2>=3,<4" --with "markdown>=3.7,<4" \
             --with "$HFX_TOOLS" \
             python -m phycus.cli --submission-dir submission --output-dir _site
           touch _site/.nojekyll
