@@ -38,19 +38,11 @@
 {%- macro licbadge(l) -%}
   <span class="badge {{ {'open':'ok','restricted':'attn','other':'info','unknown':'attn'}[l.category] }}">{{ l.identifier if l.identifier else "no license declared" }}</span>
 {%- endmacro -%}
-<header class="sip-header"><div class="sip-wrap sip-bar">
-  <a class="sip-brand" href="./">PHYCUS <small>Public Haplotype Frequency Curation Service</small></a>
-  <nav class="sip-nav" aria-label="Main"><ul>
-    <li><a href="./" aria-current="page">Catalog</a></li>
-    {% for url in catalog.communities %}<li><a href="{{ url }}">SIP community on Zenodo</a></li>{% endfor %}
-    <li><a href="https://github.com/societyforimmunepolymorphism/phycus">Source code</a></li>
-    <li><a href="catalog.json">catalog.json</a></li>
-  </ul></nav>
-</div></header>
-<div class="sip-stripe" role="presentation"></div>
+{% include "navigation.html" %}
 
 <main class="sip-wrap" id="main">
   <div class="notice">{{ catalog.license_notice }}</div>
+  <div class="sip-cta"><p>Have a dataset to contribute?</p><a class="btn" href="{{ urls.submit }}">Contribute a dataset</a></div>
 
   <h2>Collections</h2>
   <div class="card-grid">
@@ -173,7 +165,7 @@
   </div>
 
 </main>
-<footer class="sip-footer"><div class="sip-wrap"><p><svg class="sip-ficus" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="stem" d="M8 13V6" stroke-width="1.2" fill="none"/><ellipse class="leaf" cx="5.2" cy="6.2" rx="2.6" ry="1.6" transform="rotate(-35 5.2 6.2)"/><ellipse class="leaf2" cx="10.8" cy="5.6" rx="2.6" ry="1.6" transform="rotate(35 10.8 5.6)"/><ellipse class="leaf" cx="8" cy="3.2" rx="1.6" ry="2.4"/><path d="M4.8 11.5h6.4l-.9 3.5H5.7z" fill="#ff922a"/></svg>Generated {{ now }} from the HFX files and catalog sidecars in <a href="https://github.com/societyforimmunepolymorphism/phycus">phycus</a>. Machine-readable: <a href="catalog.json">catalog.json</a>.</p><p>Society for Immune Polymorphism</p></div></footer>
+<footer class="sip-footer"><div class="sip-wrap"><p><svg class="sip-ficus" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path class="stem" d="M8 13V6" stroke-width="1.2" fill="none"/><ellipse class="leaf" cx="5.2" cy="6.2" rx="2.6" ry="1.6" transform="rotate(-35 5.2 6.2)"/><ellipse class="leaf2" cx="10.8" cy="5.6" rx="2.6" ry="1.6" transform="rotate(35 10.8 5.6)"/><ellipse class="leaf" cx="8" cy="3.2" rx="1.6" ry="2.4"/><path d="M4.8 11.5h6.4l-.9 3.5H5.7z" fill="#ff922a"/></svg>Generated {{ now }} from the HFX files and catalog sidecars in <a href="{{ urls.source }}">phycus</a>. Machine-readable: <a href="catalog.json">catalog.json</a>.</p><p>Society for Immune Polymorphism</p></div></footer>
 
 <script>
 (function () {

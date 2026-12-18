@@ -1,0 +1,21 @@
+<nav class="sip-eco" aria-label="SIP ecosystem"><div class="sip-wrap sip-eco-bar">
+  <span class="sip-eco-label">SIP ecosystem</span><ul>
+    <li><a href="{{ prefix }}./"{% if page == 'catalog' %} aria-current="page"{% endif %}>Explore Data</a></li>
+    <li><a href="{{ urls.submit }}">Submit Data</a></li>
+    <li><a href="{{ prefix }}white-paper/"{% if page == 'white-paper' %} aria-current="page"{% endif %}>White Paper</a></li>
+    <li><a href="{{ urls.governance }}">Governance</a></li>
+    <li><a href="{{ prefix }}documentation/"{% if page == 'documentation' %} aria-current="page"{% endif %}>Documentation</a></li>
+    <li><a href="{{ urls.github }}">GitHub</a></li>
+    <li><a href="{{ urls.sip }}">SIP</a></li>
+  </ul></div></nav>
+<header class="sip-header"><div class="sip-wrap sip-bar">
+  <a class="sip-brand" href="{{ prefix }}./">PHYCUS <small>Public Haplotype Frequency Curation Service</small></a>
+  <nav class="sip-nav" aria-label="Main"><ul>
+    <li><a href="{{ prefix }}./"{% if page == 'catalog' %} aria-current="page"{% endif %}>Catalog</a></li>
+    <li><a href="{{ prefix }}documentation/"{% if page == 'documentation' %} aria-current="page"{% endif %}>Documentation</a></li>
+    <li><a href="{{ prefix }}white-paper/"{% if page == 'white-paper' %} aria-current="page"{% endif %}>White paper</a></li>
+    <li><a href="{{ urls.submit }}">Contribute a dataset</a></li>
+    <li><a href="{{ urls.community }}">SIP community on Zenodo</a></li>
+    <li><a href="{{ urls.source }}">Source code</a></li>
+    <li><a href="{{ prefix }}catalog.json">catalog.json</a></li>
+  </ul></nav></div></header><div class="sip-stripe" role="presentation"></div>

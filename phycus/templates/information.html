@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ 'Documentation' if page == 'documentation' else 'White paper' }} - PHYCUS</title>
+<link rel="stylesheet" href="{{ prefix }}sip.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>{% include "navigation.html" %}
+<main class="sip-wrap" id="main">
+{% if page == 'documentation' %}
+<h1>Documentation</h1>
+<p>Explore the catalog and its source material.</p>
+<ul><li><a href="{{ prefix }}">Browse datasets</a> and their licenses and citations.</li>
+<li><a href="{{ prefix }}catalog.json">Machine-readable catalog</a></li>
+<li><a href="{{ urls.hfx }}">HFX repository</a></li>
+<li><a href="{{ urls.hfx_tools }}">HFX Tools repository</a> and <a href="{{ urls.hfx_tools }}/tree/main/docs">documentation</a></li>
+<li><a href="{{ urls.source }}">PHYCUS repository</a></li>
+<li><a href="{{ urls.submit_repo }}">HFX Submit repository</a></li>
+<li><a href="{{ urls.governance_repo }}">SIP governance repository</a> and <a href="{{ urls.governance }}">policies</a></li>
+<li><a href="{{ urls.source }}#adding-a-dataset">Contributor guidance</a></li>
+<li><a href="{{ urls.submit }}">Contribute a dataset with HFX Submit</a></li>
+<li><a href="{{ prefix }}white-paper/">White paper</a></li></ul>
+{% else %}<h1>White paper</h1><p>The white paper and architecture figure are not yet available here.</p>{% endif %}
+</main><footer class="sip-footer"><div class="sip-wrap">Society for Immune Polymorphism</div></footer></body></html>
