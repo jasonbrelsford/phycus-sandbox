@@ -9,6 +9,7 @@ license = "Apache-2.0"
 license-files = ["LICENSE"]
 dependencies = [
     "jinja2>=3.0.0",
+    "markdown>=3.7,<4",
     "hfx-tools @ git+https://github.com/societyforimmunepolymorphism/hfx-tools.git@2057228a27e1b63f1901bcebd0807e925699a601",
 ]
 classifiers = [
@@ -32,7 +33,7 @@ classifiers = [
 packages = ["phycus"]
 
 [tool.setuptools.package-data]
-phycus = ["site_urls.json", "templates/*.html", "static/*.css"]
+phycus = ["site_urls.json", "templates/*.html", "static/*.css", "static/white-paper/*"]
 
 [project.scripts]
 phycus = "phycus.cli:main"

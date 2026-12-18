@@ -8,6 +8,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import markdown
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from phycus.catalog import build_catalog, load_sidecars
@@ -86,11 +87,19 @@ class StaticSiteGenerator:
         (self.output_dir / "catalog.json").write_text(
             json.dumps(catalog, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
         )
+        paper_dir = Path(__file__).parent / "static" / "white-paper"
+        paper_html = markdown.markdown(
+            (paper_dir / "white_paper.md").read_text(encoding="utf-8"), extensions=["tables"]
+        )
         for page in ("documentation", "white-paper"):
             destination = self.output_dir / page
             destination.mkdir(exist_ok=True)
-            content = self.env.get_template("information.html").render(urls=self.urls, prefix="../", page=page)
+            content = self.env.get_template("information.html").render(
+                urls=self.urls, prefix="../", page=page, paper_html=paper_html
+            )
             (destination / "index.html").write_text(content, encoding="utf-8")
+        shutil.copyfile(paper_dir / "hfx-ecosystem-architecture.png", self.output_dir / "white-paper" / "architecture.png")
+        shutil.copyfile(paper_dir / "white_paper.md", self.output_dir / "white-paper" / "white_paper.md")
         # The shared SIP stylesheet ships next to index.html (linked relatively).
         shutil.copyfile(Path(__file__).parent / "static" / "sip.css", self.output_dir / "sip.css")
         hfx_dir = self.output_dir / "hfx"

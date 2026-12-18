@@ -22,7 +22,13 @@ def test_generated_navigation_and_pages(tmp_path):
     assert 'href="../sip.css"' in docs
     assert 'href="../white-paper/"' in docs
     assert 'aria-current="page">Documentation' in docs
-    assert "not yet available" in paper
+    assert "<h1>The HFX Ecosystem</h1>" in paper
+    assert "Discussion Draft" in paper
+    assert "<h2>9. Conclusion</h2>" in paper
+    assert "<table>" in paper
+    assert 'src="architecture.png"' in paper
+    assert (root / "white-paper/architecture.png").read_bytes() == Path("phycus/static/white-paper/hfx-ecosystem-architecture.png").read_bytes()
+    assert (root / "white-paper/white_paper.md").read_text() == Path("phycus/static/white-paper/white_paper.md").read_text()
     assert (root / "sip.css").exists()
     assert (root / "catalog.json").exists()
 
