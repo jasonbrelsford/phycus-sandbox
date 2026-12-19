@@ -1,0 +1,15 @@
+# Paths the sandbox replica may change relative to upstream
+# (societyforimmunepolymorphism/phycus). Everything else must stay identical to upstream.
+# One glob per line; "*" also matches "/". Checked by scripts/replica/drift.sh.
+
+# The replica's own tooling and notes
+REPLICA.md
+replica-allowlist.txt
+scripts/replica/*
+.github/workflows/replica-status.yml
+
+# Sandbox test releases only (producer "sandbox", Zenodo sandbox DOIs 10.5072).
+# Test data must never be proposed upstream.
+submission/sandbox.*
+catalog/sidecars/sandbox-*
+releases/sandbox-*
