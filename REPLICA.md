@@ -24,6 +24,9 @@ In the replica the two GitHub accounts stand in for two people:
   from their own fork (`jbrelsf2-nmdp/phycus-1`), exactly as an outside contributor would.
 - **Curator** `jasonbrelsford`: owns this repository, reviews and merges.
 
+The researcher account also has write access so it can review pull requests the curator opens
+(for example the sync pull requests below). Submissions still come from the researcher's own fork.
+
 `main` is protected: changes need a pull request with one approval from someone other than the author.
 Zenodo sandbox has only one account so far, so the Zenodo side of the split is not yet enforced.
 
